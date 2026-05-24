@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Digital Wallet</title>
+    <link rel="stylesheet" href="style.css">
+    <script>
+        function addTransaction() {
+            let amount = document.getElementById("amount").value;
+            let type = document.getElementById("type").value;
+            let category = document.getElementById("category").value;
+            let description = document.getElementById("description").value;
+
+            fetch("add_transaction.php", {
+                method: "POST",
+                headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                body: `user_id=1&amount=${amount}&type=${type}&category=${category}&description=${description}`
+            })
+            .then(response => response.text())
+            .then(data => {
+                alert("Transaction added!");
+                window.location.href = "dashboard.php";
+            })
+            .catch(error => {
+                alert("Error adding transaction");
+            });
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h2>Digital Wallet & Expense Tracker</h2>
+        <h3>Add Transaction</h3>
+
+        <form onsubmit="event.preventDefault(); addTransaction();">
+            <input type="number" step="0.01" id="amount" placeholder="Enter amount" required>
+            <select id="type" required>
+                <option value="Income">Income</option>
+                <option value="Expense">Expense</option>
+            </select>
+            <input type="text" id="category" placeholder="Category" required>
+            <input type="text" id="description" placeholder="Description">
+            <button type="submit">Add Transaction</button>
+        </form>
+
+        <p><a href="dashboard.php">View Dashboard</a></p>
+    </div>
+</body>
+</html>
